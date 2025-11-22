@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_dark"
+    android:fitsSystemWindows="true">
+
+    <!--
+         android:fitsSystemWindows="true" (Added above)
+         This automatically adds padding to the top equal to the Status Bar height.
+         This ensures the date/battery are always visible on the dark background
+         and nothing overlaps them.
+    -->
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="24dp"
+            android:paddingBottom="24dp">
+
+            <!-- ======================================= -->
+            <!--        SCROLLABLE HEADER                -->
+            <!-- ======================================= -->
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="20dp">
+
+                <!-- Glow Background -->
+<!--                <View-->
+<!--                    android:layout_width="550dp"-->
+<!--                    android:layout_height="100dp"-->
+<!--                    android:background="@drawable/bg_neon_button"-->
+<!--                    android:alpha="0.15"-->
+<!--                    android:translationX="-40dp"-->
+<!--                    android:translationY="-30dp"/>-->
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Speed Badge"
+                        android:textColor="@color/white"
+                        android:textSize="34sp"
+                        android:textStyle="bold"
+                        android:fontFamily="sans-serif-black" />
+
+                    <TextView
+                        android:id="@+id/tvSubtitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="Traffic &amp; Consumption"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="15sp" />
+                </LinearLayout>
+            </FrameLayout>
+
+            <!-- ======================================= -->
+            <!--        CONTENT BODY                     -->
+            <!-- ======================================= -->
+
+            <!-- GRAPH CARD -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardGraph"
+                android:layout_width="match_parent"
+                android:layout_height="220dp"
+                app:cardBackgroundColor="@color/bg_card"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="8dp">
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="LIVE GRAPH"
+                        android:textColor="#50FFFFFF"
+                        android:textSize="10sp"
+                        android:textStyle="bold"/>
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_alignParentEnd="true">
+                        <View android:layout_width="8dp" android:layout_height="8dp" android:background="#00E5FF" android:layout_gravity="center"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=" Down" android:textColor="#00E5FF" android:textSize="10sp" android:layout_marginEnd="12dp"/>
+                        <View android:layout_width="8dp" android:layout_height="8dp" android:background="#D500F9" android:layout_gravity="center"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=" Up" android:textColor="#D500F9" android:textSize="10sp"/>
+                    </LinearLayout>
+
+                    <com.example.speedbadge.SpeedGraphView
+                        android:id="@+id/speedGraph"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_marginTop="24dp"/>
+                </RelativeLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- LIVE SPEED STATS -->
+            <LinearLayout
+                android:id="@+id/statsRow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="16dp">
+
+                <!-- Download -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:background="@drawable/bg_speed_pill"
+                    android:padding="16dp"
+                    android:layout_marginEnd="6dp">
+                    <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@android:drawable/stat_sys_download" app:tint="#00E5FF" />
+                    <TextView android:id="@+id/tvRxSpeed" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0 KB/s" android:textColor="@color/white" android:textSize="18sp" android:textStyle="bold" android:layout_marginTop="8dp"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Download" android:textColor="#80FFFFFF" android:textSize="11sp"/>
+                </LinearLayout>
+
+                <!-- Upload -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:background="@drawable/bg_speed_pill"
+                    android:padding="16dp"
+                    android:layout_marginStart="6dp">
+                    <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@android:drawable/stat_sys_upload" app:tint="#D500F9" />
+                    <TextView android:id="@+id/tvTxSpeed" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0 KB/s" android:textColor="@color/white" android:textSize="18sp" android:textStyle="bold" android:layout_marginTop="8dp"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Upload" android:textColor="#80FFFFFF" android:textSize="11sp"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- HISTORY CARD -->
+            <TextView
+                android:id="@+id/tvHistoryTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Data Consumption"
+                android:textColor="@color/white"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="12dp"/>
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardHistory"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/bg_card"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="4dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <!-- History Header -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:weightSum="3">
+
+                        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Today" android:textColor="#80FFFFFF" android:textSize="12sp"/>
+                            <TextView android:id="@+id/tvTodayUsage" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0 MB" android:textColor="@color/neon_blue" android:textSize="16sp" android:textStyle="bold"/>
+                        </LinearLayout>
+
+                        <View android:layout_width="1dp" android:layout_height="match_parent" android:background="#20FFFFFF"/>
+
+                        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="This Month" android:textColor="#80FFFFFF" android:textSize="12sp"/>
+                            <TextView android:id="@+id/tvMonthUsage" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0 GB" android:textColor="@color/white" android:textSize="16sp" android:textStyle="bold"/>
+                        </LinearLayout>
+
+                        <View android:layout_width="1dp" android:layout_height="match_parent" android:background="#20FFFFFF"/>
+
+                        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Last Month" android:textColor="#80FFFFFF" android:textSize="12sp"/>
+                            <TextView android:id="@+id/tvPrevMonthUsage" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0 GB" android:textColor="#80FFFFFF" android:textSize="16sp" android:textStyle="bold"/>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Daily List -->
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#20FFFFFF" android:layout_marginTop="20dp" android:layout_marginBottom="10dp"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="DAILY BREAKDOWN (CURRENT MONTH)" android:textColor="#50FFFFFF" android:textSize="10sp" android:textStyle="bold" android:layout_marginBottom="8dp"/>
+                    <LinearLayout android:id="@+id/historyContainer" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
+
+                    <!-- Monthly List -->
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#20FFFFFF" android:layout_marginTop="20dp" android:layout_marginBottom="10dp"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="MONTHLY BREAKDOWN (THIS YEAR)" android:textColor="#50FFFFFF" android:textSize="10sp" android:textStyle="bold" android:layout_marginBottom="8dp"/>
+                    <LinearLayout android:id="@+id/yearlyContainer" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnToggle"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_neon_button"
+                android:text="Restart Service"
+                android:textColor="@color/white"
+                android:textStyle="bold"/>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

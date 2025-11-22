@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:minWidth="10dp"
+    android:padding="1dp"
+    android:background="@drawable/bg_badge_dark">
+
+    <!--
+         Added background="@drawable/bg_badge_dark" above.
+         This ensures white text is visible on light apps.
+    -->
+
+    <!-- The Number -->
+    <TextView
+        android:id="@+id/tvValue"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="0"
+        android:textColor="#FFFFFF"
+        android:textSize="7sp"
+        android:textStyle="bold"
+        android:fontFamily="sans-serif-medium"
+        android:includeFontPadding="false"
+        android:lineSpacingExtra="0dp"
+        android:shadowColor="#80000000"
+        android:shadowDx="1"
+        android:shadowDy="1"
+        android:shadowRadius="2" />
+
+    <!-- The Unit -->
+    <TextView
+        android:id="@+id/tvUnit"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="KB/s"
+        android:textColor="#FFFFFF"
+        android:textSize="5sp"
+        android:fontFamily="sans-serif-medium"
+        android:includeFontPadding="false"
+        android:layout_marginTop="-2dp"
+        android:shadowColor="#80000000"
+        android:shadowDx="1"
+        android:shadowDy="1"
+        android:shadowRadius="0" />
+
+</LinearLayout>
